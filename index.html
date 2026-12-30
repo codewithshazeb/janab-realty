@@ -351,14 +351,44 @@ onmessage = async (e) => {
 };`;
 const build = { slots: [], frames: [], avail: 0, done: false, bmp: new Map(), ready: false };
 function loadBuild() {
-  if (CLIP.build.startsWith('CLIP_') || !('VideoDecoder' in window)) return;
+  if (CLIP.build.startsWith('CLIP_')) { build.done = true; return; }
+  if (!('VideoDecoder' in window)) { build.done = true; return; }
   const w = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' })));
   w.onmessage = e => { const m = e.data;
     if (m.blob) { build.slots[m.i] = m.blob; while (build.slots[build.avail]) build.avail++; build.frames = build.slots; build.ready = build.avail > 4; }
     if (m.done || m.err) { build.done = true; if (m.err) console.warn('build clip', m.err); w.terminate(); } };
   w.postMessage({ url: CLIP.build, cw: small() ? 1280 : 1600, ch: small() ? 720 : 900 });
+  // If browser decoding is slow or unsupported, switch to native video scrubbing.
+  setTimeout(() => { if (!build.ready) build.done = true; }, 8000);
 }
 loadBuild();
+
+// Safari-compatible fallback: scrub the original MP4 directly when WebCodecs is unavailable.
+const fallbackVideo = document.createElement('video');
+fallbackVideo.crossOrigin = 'anonymous';
+fallbackVideo.muted = true;
+fallbackVideo.playsInline = true;
+fallbackVideo.preload = 'auto';
+fallbackVideo.src = CLIP.build;
+fallbackVideo.load();
+function drawVideoFallback(t, travel) {
+  if (fallbackVideo.readyState < 2 || !Number.isFinite(fallbackVideo.duration)) return false;
+  const W = Math.round(cv.clientWidth), Hh = Math.round(cv.clientHeight);
+  if (!W || !Hh) return false;
+  if (cv.width !== W || cv.height !== Hh) { cv.width = W; cv.height = Hh; drawnKey = ''; }
+  const target = clamp(t, 0, fallbackVideo.duration);
+  if (Math.abs(fallbackVideo.currentTime - target) > .045 && !fallbackVideo.seeking) {
+    try { fallbackVideo.currentTime = target; } catch (_) {}
+  }
+  const vw = fallbackVideo.videoWidth, vh = fallbackVideo.videoHeight;
+  if (!vw || !vh) return false;
+  const scale = Math.max(W / vw, Hh / vh), rw = vw * scale, rh = vh * scale;
+  const ax = small() ? .76 - .5 * travel : .72;
+  const dx = (W - rw) * ax, dy = (Hh - rh) / 2;
+  cx.clearRect(0, 0, W, Hh);
+  try { cx.drawImage(fallbackVideo, dx, dy, rw, rh); } catch (_) { return false; }
+  return true;
+}
 // frames are decoded straight to the size they are drawn at (cover-fit), so each draw is a plain blit
 let RW = 0, RH = 0; const CACHE = small() ? 48 : 96, AHEAD = small() ? 16 : 30;
 // decode queue: at most 6 decodes in flight, always the frames nearest the shown one first (parallel requests finish in random order)
@@ -414,7 +444,7 @@ function heroFrame(now) {
   tShow += clamp(step, -cap, cap);
   if (Math.abs(tGoal - tShow) < .002) tShow = tGoal;
   const travel = clamp((tShow - T_BUILD) / (T_END - T_BUILD - .6)), te = travel * travel * (3 - 2 * travel);
-  const shown = tShow > .02 && drawBuild(tShow, te, tTarget);
+  const shown = tShow > .02 && (drawBuild(tShow, te, tTarget) || (build.done && drawVideoFallback(tShow, te)));
   if (shown !== cvShown) { cvShown = shown; cv.style.opacity = shown ? 1 : 0; cv.style.visibility = shown ? 'visible' : 'hidden';
     plate.style.visibility = shown ? 'hidden' : 'visible'; }   // layers under an opaque canvas are not composited
   if (!shown && (build.avail >= 60 || build.done) && !warmed) { warmed = true; want(Array.from({ length: 60 }, (_, q) => q)); }   // first scroll never waits for a decode
