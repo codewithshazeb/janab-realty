@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JANAB REALTY | Account</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--ink:#17221e;--muted:#718078;--paper:#f5f5f0;--white:#fff;--green:#1d3b30;--line:#e4e8e2;--gold:#b99a62}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}.top{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line)}.brand{font-family:Georgia,serif;font-size:24px;letter-spacing:3px;font-weight:600}.brand small{display:block;font:10px Inter,sans-serif;letter-spacing:5px;color:var(--gold);margin-top:2px}.top a{text-decoration:none;font-size:13px;color:var(--muted)}main{max-width:1050px;margin:54px auto;padding:0 22px}.intro{margin-bottom:28px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700}.intro h1{font:42px Georgia,serif;margin:10px 0}.intro p{color:var(--muted);line-height:1.7}.layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(280px, .8fr);gap:22px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:5px;padding:28px;box-shadow:0 12px 35px #1d3b3008}.panel h2{font:26px Georgia,serif;margin:0 0 8px}.sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 22px}.field{margin:15px 0}.field label{display:block;font-size:11px;letter-spacing:1px;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:13px 12px;border:1px solid var(--line);border-radius:3px;background:#fff;font:14px inherit;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field textarea{min-height:100px;resize:vertical}.btn{border:0;background:var(--green);color:#fff;padding:14px 20px;border-radius:3px;font-size:12px;letter-spacing:1px;font-weight:700;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#e9eee9;color:var(--green)}.full{width:100%}.switch{display:flex;gap:16px;margin:18px 0;border-bottom:1px solid var(--line)}.switch button{background:none;border:0;padding:10px 0;color:var(--muted);cursor:pointer;font-size:13px}.switch button.active{color:var(--green);border-bottom:2px solid var(--gold);font-weight:700}.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}.status{font-size:13px;line-height:1.5;margin-top:14px;padding:11px 13px;background:#f3f5f1;border-left:3px solid var(--gold);display:none}.hidden{display:none!important}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.stat{background:#f4f6f2;padding:13px 16px;border-radius:3px;min-width:105px}.stat b{display:block;font:24px Georgia,serif}.stat span{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}.listing{border:1px solid var(--line);padding:17px;margin:12px 0;border-radius:3px}.listing h3{font:20px Georgia,serif;margin:0 0 7px}.meta{font-size:12px;color:var(--muted);line-height:1.7}.pill{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:5px 8px;background:#edf1ec;color:#315543;margin-top:10px}.pill.pending{background:#f8f0df;color:#8a6b2f}.pill.rejected{background:#f8e9e7;color:#9a4d43}.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.actions .btn{padding:9px 12px}.empty{padding:25px;text-align:center;color:var(--muted);background:#f7f8f5;font-size:13px}.right-copy{background:var(--green);color:#fff;padding:30px;min-height:250px}.right-copy h2{font:28px Georgia,serif}.right-copy p{font-size:13px;line-height:1.8;color:#d8e0da}.right-copy .eyebrow{color:#d6b77e}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.toolbar h2{margin:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:720px){main{margin:34px auto}.layout{grid-template-columns:1fr}.intro h1{font-size:34px}.top{padding:0 20px}.panel{padding:22px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">JANAB<small>REALTY</small></div><a href="index.html">← Back to website</a></header>
+<main>
+<section class="intro"><div class="eyebrow">JANAB REALTY · ACCOUNT PORTAL</div><h1>Your property journey starts here.</h1><p>Sign in securely to submit a property, track its review, or manage listings as an administrator.</p></section>
+<section id="authLayout" class="layout">
+<div class="panel">
+<h2>Welcome</h2><p class="sub">Use your email address to receive a secure 6-digit verification code.</p>
+<div class="switch"><button id="signupTab" class="active" type="button">Create account</button><button id="loginTab" type="button">Sign in</button></div>
+<div id="emailStep">
+<div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+<div id="nameField" class="field"><label for="fullName">FULL NAME</label><input id="fullName" type="text" placeholder="Your full name" autocomplete="name"></div>
+<div id="phoneField" class="field"><label for="phone">PHONE NUMBER</label><input id="phone" type="tel" placeholder="Your contact number" autocomplete="tel"></div>
+<button id="sendCode" class="btn full" type="button">SEND EMAIL CODE</button>
+</div>
+<div id="otpStep" class="hidden"><div class="field"><label for="otp">6-DIGIT EMAIL CODE</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"></div><button id="verifyCode" class="btn full" type="button">VERIFY & CONTINUE</button><p class="note">Check your inbox and spam folder. The code expires after the configured validity period.</p></div>
+<div id="authStatus" class="status" role="status"></div>
+<p class="note">By continuing, you agree that JANAB REALTY may contact you about your property enquiry.</p>
+</div>
+<aside class="right-copy"><div class="eyebrow">A BETTER WAY TO MOVE</div><h2>Property, made personal.</h2><p>List your property with JANAB REALTY, keep track of its review status, and connect with the right people. Every owner submission is reviewed before it appears publicly.</p></aside>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel">
+<div class="toolbar"><div><div class="eyebrow">ACCOUNT DASHBOARD</div><h2 id="welcomeTitle">Welcome</h2><p class="sub" id="accountEmail"></p></div><button id="logout" class="btn secondary" type="button">SIGN OUT</button></div>
+<div id="adminStats" class="stats hidden"></div>
+<div id="ownerArea">
+<div class="layout">
+<div class="panel" style="padding:22px">
+<h2>Submit a property</h2><p class="sub">Your listing will stay private until JANAB REALTY reviews and approves it.</p>
+<form id="propertyForm">
+<div class="field"><label for="title">PROPERTY TITLE</label><input id="title" required placeholder="e.g. Spacious 3 BHK apartment"></div>
+<div class="grid2">
+<div class="field"><label for="propertyType">PROPERTY TYPE</label><select id="propertyType" required><option value="">Select type</option><option>Apartment</option><option>Independent House</option><option>Villa</option><option>Plot / Land</option><option>Commercial</option><option>Other</option></select></div>
+<div class="field"><label for="listingType">I WANT TO</label><select id="listingType" required><option value="">Select</option><option value="sale">Sell</option><option value="rent">Rent</option></select></div>
+</div>
+<div class="grid2">
+<div class="field"><label for="price">PRICE (₹)</label><input id="price" type="number" min="1" required placeholder="e.g. 7500000"></div>
+<div class="field"><label for="locality">LOCALITY</label><input id="locality" required placeholder="e.g. Aliganj"></div>
+</div>
+<div class="grid2">
+<div class="field"><label for="bedrooms">BEDROOMS</label><input id="bedrooms" type="number" min="0" placeholder="Optional"></div>
+<div class="field"><label for="bathrooms">BATHROOMS</label><input id="bathrooms" type="number" min="0" placeholder="Optional"></div>
+</div>
+<div class="field"><label for="area">AREA (SQ. FT.)</label><input id="area" type="number" min="0" placeholder="Optional"></div>
+<div class="field"><label for="description">PROPERTY DESCRIPTION</label><textarea id="description" placeholder="Share key details about the property"></textarea></div>
+<div class="field"><label for="ownerName">OWNER NAME</label><input id="ownerName" required></div>
+<div class="grid2">
+<div class="field"><label for="ownerPhone">PHONE</label><input id="ownerPhone" required type="tel"></div>
+<div class="field"><label for="ownerWhatsapp">WHATSAPP</label><input id="ownerWhatsapp" type="tel" placeholder="Optional"></div>
+</div>
+<button id="submitProperty" class="btn full" type="submit">SUBMIT FOR REVIEW</button>
+</form><div id="propertyStatus" class="status"></div>
+</div>
+<div><h2 style="font:26px Georgia,serif;margin:0 0 8px">Your submissions</h2><p class="sub">Track the status of every property you have submitted.</p><div id="ownerListings"></div></div>
+</div>
+</div>
+<div id="adminArea" class="hidden"><h2 style="font:26px Georgia,serif">Manage property submissions</h2><p class="sub">Review owner listings. Only approved properties can be shown publicly.</p><div id="adminListings"></div></div>
+</div>
+</section>
+</main>
+<script>
+const SUPABASE_URL = 'https://jmrguyihvchxhmqsglyw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_iIjeimT2GgztPkbrmGBQxw_95w7BQQt';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let mode = 'signup';
+let currentUser = null;
+let currentProfile = null;
+const $ = id => document.getElementById(id);
+function showStatus(id, message, error=false){const el=$(id);el.textContent=message;el.style.display='block';el.style.borderLeftColor=error?'#b65b50':'#b99a62';}
+function setMode(next){mode=next;$('signupTab').classList.toggle('active',mode==='signup');$('loginTab').classList.toggle('active',mode==='login');$('nameField').classList.toggle('hidden',mode==='login');$('phoneField').classList.toggle('hidden',mode==='login');$('authStatus').style.display='none';$('otpStep').classList.add('hidden');$('emailStep').classList.remove('hidden');}
+$('signupTab').addEventListener('click',()=>setMode('signup'));
+$('loginTab').addEventListener('click',()=>setMode('login'));
+$('sendCode').addEventListener('click',async()=>{
+ const email=$('email').value.trim().toLowerCase();
+ if(!email){showStatus('authStatus','Please enter your email address.',true);return;}
+ if(mode==='signup'&&(!$('fullName').value.trim()||!$('phone').value.trim())){showStatus('authStatus','Please enter your name and phone number.',true);return;}
+ $('sendCode').disabled=true;$('sendCode').textContent='SENDING…';
+ try{
+  const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:mode==='signup'}});
+  if(error)throw error;
+  $('emailStep').classList.add('hidden');$('otpStep').classList.remove('hidden');
+  showStatus('authStatus','A 6-digit code has been sent to '+email+'.');
+ }catch(e){showStatus('authStatus',e.message||'Could not send the code.',true);}
+ finally{$('sendCode').disabled=false;$('sendCode').textContent='SEND EMAIL CODE';}
+});
+$('verifyCode').addEventListener('click',async()=>{
+ const email=$('email').value.trim().toLowerCase(),token=$('otp').value.trim();
+ if(!/^\d{6}$/.test(token)){showStatus('authStatus','Enter the 6-digit code from your email.',true);return;}
+ $('verifyCode').disabled=true;$('verifyCode').textContent='VERIFYING…';
+ try{
+  const {data,error}=await db.auth.verifyOtp({email,token,type:'email'});
+  if(error)throw error;
+  if(mode==='signup'&&data.user){
+   const {error:profileError}=await db.from('profiles').update({full_name:$('fullName').value.trim(),phone:$('phone').value.trim()}).eq('id',data.user.id);
+   if(profileError)throw profileError;
+  }
+  await loadDashboard();
+ }catch(e){showStatus('authStatus',e.message||'Verification failed.',true);}
+ finally{$('verifyCode').disabled=false;$('verifyCode').textContent='VERIFY & CONTINUE';}
+});
+async function loadDashboard(){
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError||!user){$('authLayout').classList.remove('hidden');$('dashboard').classList.add('hidden');return;}
+ currentUser=user;
+ const {data:profile,error}=await db.from('profiles').select('full_name,phone,role').eq('id',user.id).single();
+ if(error)throw error;
+ currentProfile=profile;
+ $('authLayout').classList.add('hidden');$('dashboard').classList.remove('hidden');
+ $('welcomeTitle').textContent='Welcome, '+(profile.full_name||'there');
+ $('accountEmail').textContent=user.email;
+ $('ownerArea').classList.toggle('hidden',profile.role==='admin');
+ $('adminArea').classList.toggle('hidden',profile.role!=='admin');
+ if(profile.role==='admin'){await loadAdminListings();}
+ else{
+  $('ownerName').value=profile.full_name||'';
+  $('ownerPhone').value=profile.phone||'';
+  await loadOwnerListings();
+ }
+}
+function money(value){return '₹'+Number(value||0).toLocaleString('en-IN');}
+function listingCard(p,admin=false){
+ const card=document.createElement('article');card.className='listing';
+ const h=document.createElement('h3');h.textContent=p.title;card.appendChild(h);
+ const meta=document.createElement('div');meta.className='meta';meta.textContent=(p.property_type||'Property')+' · '+(p.listing_type==='sale'?'For sale':'For rent')+' · '+money(p.price)+' · '+(p.locality||'Lucknow');card.appendChild(meta);
+ const details=document.createElement('div');details.className='meta';details.textContent=[p.bedrooms?p.bedrooms+' bedrooms':null,p.bathrooms?p.bathrooms+' bathrooms':null,p.area?p.area+' sq. ft.':null].filter(Boolean).join(' · ');card.appendChild(details);
+ const status=document.createElement('span');status.className='pill '+p.status;status.textContent=p.status;card.appendChild(status);
+ if(p.description){const d=document.createElement('p');d.className='meta';d.textContent=p.description;card.appendChild(d);}
+ if(admin){const contact=document.createElement('p');contact.className='meta';contact.textContent='Owner: '+p.owner_name+' · '+p.owner_phone+(p.owner_whatsapp?' · WhatsApp '+p.owner_whatsapp:'');card.appendChild(contact);
+  if(p.status==='pending'){const actions=document.createElement('div');actions.className='actions';[['Approve','approved'],['Reject','rejected']].forEach(([label,status])=>{const b=document.createElement('button');b.className='btn'+(status==='rejected'?' secondary':'');b.textContent=label;b.addEventListener('click',()=>updateStatus(p.id,status,b));actions.appendChild(b);});card.appendChild(actions);}
+ }
+ return card;
+}
+async function loadOwnerListings(){
+ const wrap=$('ownerListings');wrap.replaceChildren();
+ const {data,error}=await db.from('properties').select('*').eq('owner_id',currentUser.id).order('created_at',{ascending:false});
+ if(error){wrap.textContent=error.message;return;}
+ if(!data.length){wrap.innerHTML='<div class="empty">You have not submitted any properties yet.</div>';return;}
+ data.forEach(p=>wrap.appendChild(listingCard(p)));
+}
+async function loadAdminListings(){
+ const wrap=$('adminListings');wrap.replaceChildren();
+ const {data,error}=await db.from('properties').select('*').order('created_at',{ascending:false});
+ if(error){wrap.textContent=error.message;return;}
+ const pending=data.filter(p=>p.status==='pending').length;
+ $('adminStats').classList.remove('hidden');$('adminStats').innerHTML='<div class="stat"><b>'+data.length+'</b><span>Total listings</span></div><div class="stat"><b>'+pending+'</b><span>Awaiting review</span></div><div class="stat"><b>'+data.filter(p=>p.status==='approved').length+'</b><span>Approved</span></div>';
+ if(!data.length){wrap.innerHTML='<div class="empty">No property submissions yet.</div>';return;}
+ data.forEach(p=>wrap.appendChild(listingCard(p,true)));
+}
+async function updateStatus(id,status,button){
+ button.disabled=true;
+ const {error}=await db.from('properties').update({status}).eq('id',id);
+ if(error){alert('Could not update listing: '+error.message);button.disabled=false;return;}
+ await loadAdminListings();
+}
+$('propertyForm').addEventListener('submit',async e=>{
+ e.preventDefault();const button=$('submitProperty');button.disabled=true;button.textContent='SUBMITTING…';
+ const val=id=>$(id).value.trim();
+ const payload={owner_id:currentUser.id,title:val('title'),property_type:val('propertyType'),listing_type:val('listingType'),price:Number(val('price')),locality:val('locality'),bedrooms:val('bedrooms')?Number(val('bedrooms')):null,bathrooms:val('bathrooms')?Number(val('bathrooms')):null,area:val('area')?Number(val('area')):null,description:val('description'),owner_name:val('ownerName'),owner_phone:val('ownerPhone'),owner_whatsapp:val('ownerWhatsapp'),status:'pending'};
+ try{const {error}=await db.from('properties').insert(payload);if(error)throw error;$('propertyForm').reset();$('ownerName').value=currentProfile.full_name||'';$('ownerPhone').value=currentProfile.phone||'';showStatus('propertyStatus','Your property has been submitted for review.');await loadOwnerListings();}
+ catch(err){showStatus('propertyStatus',err.message||'Could not submit property.',true);}
+ finally{button.disabled=false;button.textContent='SUBMIT FOR REVIEW';}
+});
+$('logout').addEventListener('click',async()=>{await db.auth.signOut();currentUser=null;currentProfile=null;$('dashboard').classList.add('hidden');$('authLayout').classList.remove('hidden');setMode('login');});
+db.auth.onAuthStateChange((_event,session)=>{if(session&&$('dashboard').classList.contains('hidden'))loadDashboard().catch(e=>showStatus('authStatus',e.message,true));});
+(async()=>{const {data:{session}}=await db.auth.getSession();if(session){try{await loadDashboard();}catch(e){showStatus('authStatus',e.message||'Could not load your account.',true);}}})();
+</script>
+</body>
+</html>
