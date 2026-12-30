@@ -18,7 +18,7 @@
 <section class="intro"><div class="eyebrow">JANAB REALTY · ACCOUNT PORTAL</div><h1>Your property journey starts here.</h1><p>Sign in securely to submit a property, track its review, or manage listings as an administrator.</p></section>
 <section id="authLayout" class="layout">
 <div class="panel">
-<h2>Welcome</h2><p class="sub">Use your email address to receive a secure 6-digit verification code.</p>
+<h2>Welcome</h2><p class="sub">Enter your email address and we will send you a secure sign-in link. Open that email on this device to continue.</p>
 <div class="switch"><button id="signupTab" class="active" type="button">Create account</button><button id="loginTab" type="button">Sign in</button></div>
 <div id="emailStep">
 <div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
@@ -26,7 +26,7 @@
 <div id="phoneField" class="field"><label for="phone">PHONE NUMBER</label><input id="phone" type="tel" placeholder="Your contact number" autocomplete="tel"></div>
 <button id="sendCode" class="btn full" type="button">SEND EMAIL CODE</button>
 </div>
-<div id="otpStep" class="hidden"><div class="field"><label for="otp">6-DIGIT EMAIL CODE</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"></div><button id="verifyCode" class="btn full" type="button">VERIFY & CONTINUE</button><p class="note">Check your inbox and spam folder. The code expires after the configured validity period.</p></div>
+<div id="otpStep" class="hidden"><p class="note">Sign-in link sent. Open the email from Supabase and click “Sign in”. You will return here automatically.</p></div>
 <div id="authStatus" class="status" role="status"></div>
 <p class="note">By continuing, you agree that JANAB REALTY may contact you about your property enquiry.</p>
 </div>
@@ -89,32 +89,27 @@ $('sendCode').addEventListener('click',async()=>{
  if(mode==='signup'&&(!$('fullName').value.trim()||!$('phone').value.trim())){showStatus('authStatus','Please enter your name and phone number.',true);return;}
  $('sendCode').disabled=true;$('sendCode').textContent='SENDING…';
  try{
-  const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:mode==='signup'}});
+  const options={shouldCreateUser:mode==='signup',emailRedirectTo:window.location.origin+'/account.html'};
+  if(mode==='signup'){options.data={full_name:$('fullName').value.trim(),phone:$('phone').value.trim()};}
+  const {error}=await db.auth.signInWithOtp({email,options});
   if(error)throw error;
   $('emailStep').classList.add('hidden');$('otpStep').classList.remove('hidden');
-  showStatus('authStatus','A 6-digit code has been sent to '+email+'.');
+  showStatus('authStatus','A sign-in link has been sent to '+email+'. Open it on this device to access your account.');
  }catch(e){showStatus('authStatus',e.message||'Could not send the code.',true);}
  finally{$('sendCode').disabled=false;$('sendCode').textContent='SEND EMAIL CODE';}
-});
-$('verifyCode').addEventListener('click',async()=>{
- const email=$('email').value.trim().toLowerCase(),token=$('otp').value.trim();
- if(!/^\d{6}$/.test(token)){showStatus('authStatus','Enter the 6-digit code from your email.',true);return;}
- $('verifyCode').disabled=true;$('verifyCode').textContent='VERIFYING…';
- try{
-  const {data,error}=await db.auth.verifyOtp({email,token,type:'email'});
-  if(error)throw error;
-  if(mode==='signup'&&data.user){
-   const {error:profileError}=await db.from('profiles').update({full_name:$('fullName').value.trim(),phone:$('phone').value.trim()}).eq('id',data.user.id);
-   if(profileError)throw profileError;
-  }
-  await loadDashboard();
- }catch(e){showStatus('authStatus',e.message||'Verification failed.',true);}
- finally{$('verifyCode').disabled=false;$('verifyCode').textContent='VERIFY & CONTINUE';}
 });
 async function loadDashboard(){
  const {data:{user},error:authError}=await db.auth.getUser();
  if(authError||!user){$('authLayout').classList.remove('hidden');$('dashboard').classList.add('hidden');return;}
  currentUser=user;
+ const metadata=user.user_metadata||{};
+ if(metadata.full_name||metadata.phone){
+  const updates={};
+  if(metadata.full_name)updates.full_name=metadata.full_name;
+  if(metadata.phone)updates.phone=metadata.phone;
+  const {error:profileUpdateError}=await db.from('profiles').update(updates).eq('id',user.id);
+  if(profileUpdateError)throw profileUpdateError;
+ }
  const {data:profile,error}=await db.from('profiles').select('full_name,phone,role').eq('id',user.id).single();
  if(error)throw error;
  currentProfile=profile;
