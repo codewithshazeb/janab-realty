@@ -161,7 +161,7 @@ $('propertyForm').addEventListener('submit',async e=>{
  const payload={owner_id:currentUser.id,title:val('title'),property_type:val('propertyType'),listing_type:val('listingType'),price:Number(val('price')),locality:val('locality'),bedrooms:val('bedrooms')?Number(val('bedrooms')):null,bathrooms:val('bathrooms')?Number(val('bathrooms')):null,area:val('area')?Number(val('area')):null,description:val('description'),owner_name:val('ownerName'),owner_phone:val('ownerPhone'),owner_whatsapp:val('ownerWhatsapp'),status:'approved'};
  try{const {error}=await db.from('properties').insert(payload);if(error)throw error;$('propertyForm').reset();$('ownerName').value=currentProfile.full_name||'';$('ownerPhone').value=currentProfile.phone||'';showStatus('propertyStatus','Property published successfully on JANAB REALTY.');await loadOwnerListings();}
  catch(err){showStatus('propertyStatus',err.message||'Could not submit property.',true);}
- finally{button.disabled=false;button.textContent='SUBMIT FOR REVIEW';}
+ finally{button.disabled=false;button.textContent='PUBLISH PROPERTY';}
 });
 $('logout').addEventListener('click',async()=>{await db.auth.signOut();currentUser=null;currentProfile=null;$('dashboard').classList.add('hidden');$('authLayout').classList.remove('hidden');setMode();});
 db.auth.onAuthStateChange((_event,session)=>{if(session&&$('dashboard').classList.contains('hidden'))loadDashboard().catch(e=>showStatus('authStatus',e.message,true));});
