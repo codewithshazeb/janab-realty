@@ -167,5 +167,7 @@ $('logout').addEventListener('click',async()=>{await db.auth.signOut();currentUs
 db.auth.onAuthStateChange((_event,session)=>{if(session&&$('dashboard').classList.contains('hidden'))loadDashboard().catch(e=>showStatus('authStatus',e.message,true));});
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session){try{await loadDashboard();}catch(e){showStatus('authStatus',e.message||'Could not load your account.',true);}}})();
 </script>
+
+<script src="/cookie-consent.js" defer></script>
 </body>
 </html>
