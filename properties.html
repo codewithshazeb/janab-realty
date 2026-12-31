@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Properties | JANAB REALTY</title><meta name="description" content="Explore properties for sale and rent in Lucknow with JANAB REALTY. Contact us for a viewing or enquiry.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--ink:#2A211B;--muted:#8E8277;--paper:#EDE3D8;--white:#F2EEE8;--green:#15120F;--line:#D8CEC3;--gold:#C07A58}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter Tight',Arial,sans-serif}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:var(--white);border-bottom:1px solid var(--line)}
+.brand{text-decoration:none;font-weight:700;letter-spacing:.13em;font-size:14px}.brand span{font-weight:400;opacity:.72}header a:last-child{font-size:13px;text-decoration:none;color:var(--muted)}
+main{max-width:1160px;margin:55px auto;padding:0 24px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700}h1{font-size:clamp(34px,5vw,58px);font-weight:400;letter-spacing:-.04em;margin:12px 0}
+.lead{color:var(--muted);line-height:1.7;max-width:600px}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
+.filters button{border:1px solid var(--line);background:transparent;padding:10px 16px;border-radius:30px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink)}
+.filters button.active{background:var(--green);color:var(--white);border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--white);border:1px solid var(--line);overflow:hidden}.card-body{padding:20px}.card h2{font-size:22px;font-weight:500;margin:0 0 8px}
+.meta{font-size:12px;color:var(--muted);line-height:1.7}.price{font-size:20px;margin:13px 0 5px}.pill{display:inline-block;margin-top:12px;padding:5px 8px;background:#e8ddd2;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.enquire{display:inline-block;margin-top:17px;padding:12px 17px;background:var(--green);color:white;text-decoration:none;font-size:11px;letter-spacing:1px}
+.empty{padding:40px;background:var(--white);border:1px solid var(--line);color:var(--muted);line-height:1.7}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){header{padding:0 20px}.grid{grid-template-columns:1fr}main{margin:36px auto}}
+</style></head><body>
+<header><a class="brand" href="index.html">JANAB <span>REALTY</span></a><a href="index.html">← Back to website</a></header>
+<main><div class="eyebrow">JANAB REALTY · LUCKNOW</div><h1>Find a place to call yours.</h1>
+<p class="lead">Explore properties represented by JANAB REALTY. Contact us directly to ask a question, arrange a viewing or discuss your requirements.</p>
+<div class="filters"><button class="active" data-filter="all">All properties</button><button data-filter="sale">For sale</button><button data-filter="rent">For rent</button></div>
+<div id="listings" class="grid"><div class="empty">Loading available properties…</div></div></main>
+<script>
+const db=window.supabase.createClient('https://jmrguyihvchxhmqsglyw.supabase.co','sb_publishable_iIjeimT2GgztPkbrmGBQxw_95w7BQQt');
+const listings=document.getElementById('listings');let all=[];const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+function render(filter='all'){const items=filter==='all'?all:all.filter(p=>p.listing_type===filter);listings.replaceChildren();
+if(!items.length){listings.innerHTML='<div class="empty">No properties are available in this category right now. Contact JANAB REALTY and tell us what you are looking for.</div>';return;}
+items.forEach(p=>{const card=document.createElement('article');card.className='card';const body=document.createElement('div');body.className='card-body';
+const title=document.createElement('h2');title.textContent=p.title;body.appendChild(title);
+const meta=document.createElement('div');meta.className='meta';meta.textContent=(p.property_type||'Property')+' · '+(p.locality||'Lucknow')+' · Lucknow';body.appendChild(meta);
+const price=document.createElement('div');price.className='price';price.textContent=money(p.price);body.appendChild(price);
+const details=document.createElement('div');details.className='meta';details.textContent=[p.bedrooms?p.bedrooms+' bedrooms':null,p.bathrooms?p.bathrooms+' bathrooms':null,p.area?p.area+' sq. ft.':null].filter(Boolean).join(' · ');body.appendChild(details);
+if(p.description){const desc=document.createElement('p');desc.className='meta';desc.textContent=p.description;body.appendChild(desc);}
+const tag=document.createElement('span');tag.className='pill';tag.textContent=p.listing_type==='sale'?'For sale':'For rent';body.appendChild(tag);
+const msg=encodeURIComponent('Hello JANAB REALTY, I am interested in '+p.title+' in '+(p.locality||'Lucknow')+'. Please share more details.');
+const link=document.createElement('a');link.className='enquire';link.href='https://wa.me/918417087169?text='+msg;link.target='_blank';link.rel='noopener';link.textContent='ENQUIRE ON WHATSAPP';body.appendChild(link);card.appendChild(body);listings.appendChild(card);});}
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));render(btn.dataset.filter);}));
+(async()=>{const {data,error}=await db.from('properties').select('id,title,property_type,listing_type,price,locality,bedrooms,bathrooms,area,description').eq('status','approved').order('created_at',{ascending:false});
+if(error){listings.innerHTML='<div class="empty">We could not load properties right now. Please contact JANAB REALTY directly on WhatsApp.</div>';return;}all=data||[];render();})();
+</script></body></html>
