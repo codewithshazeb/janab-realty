@@ -39,4 +39,6 @@ const link=document.createElement('a');link.className='enquire';link.href='https
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));render(btn.dataset.filter);}));
 (async()=>{const {data,error}=await db.from('properties').select('id,title,property_type,listing_type,price,locality,bedrooms,bathrooms,area,description').eq('status','approved').order('created_at',{ascending:false});
 if(error){listings.innerHTML='<div class="empty">We could not load properties right now. Please contact JANAB REALTY directly on WhatsApp.</div>';return;}all=data||[];render();})();
-</script></body></html>
+</script>
+<script src="/cookie-consent.js" defer></script>
+</body></html>
