@@ -642,5 +642,7 @@ const safe = (f, ...a) => { try { f(...a); } catch (e) { console.warn(e); } };
 function frame(now) { requestAnimationFrame(frame); if (lenis) safe(t => lenis.raf(t), now); safe(heroFrame, now); safe(galleryFrame); safe(processFrame); safe(bandFrame); }
 requestAnimationFrame(frame);
 </script>
+
+<script src="/cookie-consent.js" defer></script>
 </body>
 </html>
