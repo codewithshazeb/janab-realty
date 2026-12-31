@@ -15,22 +15,21 @@
 <body>
 <header class="top"><div class="brand">JANAB <span>REALTY</span></div><a href="index.html">← Back to website</a></header>
 <main>
-<section class="intro"><div class="eyebrow">JANAB REALTY · ACCOUNT PORTAL</div><h1>Your property journey starts here.</h1><p>Sign in securely to submit a property, track its review, or manage listings as an administrator.</p></section>
+<section class="intro"><div class="eyebrow">JANAB REALTY · PRIVATE ADMIN PORTAL</div><h1>Manage your property portfolio.</h1><p>Sign in to add properties, manage listings and respond to client enquiries.</p></section>
 <section id="authLayout" class="layout">
 <div class="panel">
 <h2>Welcome</h2><p class="sub">Enter your email address and we will send you a secure sign-in link. Open that email on this device to continue.</p>
-<div class="switch"><button id="signupTab" class="active" type="button">Create account</button><button id="loginTab" type="button">Sign in</button></div>
+
 <div id="emailStep">
 <div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
-<div id="nameField" class="field"><label for="fullName">FULL NAME</label><input id="fullName" type="text" placeholder="Your full name" autocomplete="name"></div>
-<div id="phoneField" class="field"><label for="phone">PHONE NUMBER</label><input id="phone" type="tel" placeholder="Your contact number" autocomplete="tel"></div>
-<button id="sendCode" class="btn full" type="button">SEND EMAIL CODE</button>
+
+<button id="sendCode" class="btn full" type="button">SIGN IN SECURELY</button>
 </div>
 <div id="otpStep" class="hidden"><p class="note">Sign-in link sent. Open the email from Supabase and click “Sign in”. You will return here automatically.</p></div>
 <div id="authStatus" class="status" role="status"></div>
-<p class="note">By continuing, you agree that JANAB REALTY may contact you about your property enquiry.</p>
+<p class="note">Private access for the JANAB REALTY administrator only.</p>
 </div>
-<aside class="right-copy"><div class="eyebrow">A BETTER WAY TO MOVE</div><h2>Property, made personal.</h2><p>List your property with JANAB REALTY, keep track of its review status, and connect with the right people. Every owner submission is reviewed before it appears publicly.</p></aside>
+<aside class="right-copy"><div class="eyebrow">JANAB REALTY · LUCKNOW</div><h2>Every property, handled personally.</h2><p>Use this private workspace to publish and manage the properties represented by JANAB REALTY. Visitors can browse listings and contact you directly for enquiries.</p></aside>
 </section>
 <section id="dashboard" class="hidden">
 <div class="panel">
@@ -39,7 +38,7 @@
 <div id="ownerArea">
 <div class="layout">
 <div class="panel" style="padding:22px">
-<h2>Submit a property</h2><p class="sub">Your listing will stay private until JANAB REALTY reviews and approves it.</p>
+<h2>Add a property</h2><p class="sub">Add a property represented by JANAB REALTY. New listings are published immediately after saving.</p>
 <form id="propertyForm">
 <div class="field"><label for="title">PROPERTY TITLE</label><input id="title" required placeholder="e.g. Spacious 3 BHK apartment"></div>
 <div class="grid2">
@@ -61,10 +60,10 @@
 <div class="field"><label for="ownerPhone">PHONE</label><input id="ownerPhone" required type="tel"></div>
 <div class="field"><label for="ownerWhatsapp">WHATSAPP</label><input id="ownerWhatsapp" type="tel" placeholder="Optional"></div>
 </div>
-<button id="submitProperty" class="btn full" type="submit">SUBMIT FOR REVIEW</button>
+<button id="submitProperty" class="btn full" type="submit">PUBLISH PROPERTY</button>
 </form><div id="propertyStatus" class="status"></div>
 </div>
-<div><h2 style="font:400 26px 'Inter Tight',system-ui,sans-serif;margin:0 0 8px">Your submissions</h2><p class="sub">Track the status of every property you have submitted.</p><div id="ownerListings"></div></div>
+<div><h2 style="font:400 26px 'Inter Tight',system-ui,sans-serif;margin:0 0 8px">Your listings</h2><p class="sub">Manage the properties added through JANAB REALTY.</p><div id="ownerListings"></div></div>
 </div>
 </div>
 <div id="adminArea" class="hidden"><h2 style="font:400 26px 'Inter Tight',system-ui,sans-serif">Manage property submissions</h2><p class="sub">Review owner listings. Only approved properties can be shown publicly.</p><div id="adminListings"></div></div>
@@ -75,22 +74,18 @@
 const SUPABASE_URL = 'https://jmrguyihvchxhmqsglyw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_iIjeimT2GgztPkbrmGBQxw_95w7BQQt';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let mode = 'signup';
+let mode = 'login';
 let currentUser = null;
 let currentProfile = null;
 const $ = id => document.getElementById(id);
 function showStatus(id, message, error=false){const el=$(id);el.textContent=message;el.style.display='block';el.style.borderLeftColor=error?'#b65b50':'#C07A58';}
-function setMode(next){mode=next;$('signupTab').classList.toggle('active',mode==='signup');$('loginTab').classList.toggle('active',mode==='login');$('nameField').classList.toggle('hidden',mode==='login');$('phoneField').classList.toggle('hidden',mode==='login');$('authStatus').style.display='none';$('otpStep').classList.add('hidden');$('emailStep').classList.remove('hidden');}
-$('signupTab').addEventListener('click',()=>setMode('signup'));
-$('loginTab').addEventListener('click',()=>setMode('login'));
+function setMode(){mode='login';$('authStatus').style.display='none';$('otpStep').classList.add('hidden');$('emailStep').classList.remove('hidden');}
 $('sendCode').addEventListener('click',async()=>{
  const email=$('email').value.trim().toLowerCase();
  if(!email){showStatus('authStatus','Please enter your email address.',true);return;}
- if(mode==='signup'&&(!$('fullName').value.trim()||!$('phone').value.trim())){showStatus('authStatus','Please enter your name and phone number.',true);return;}
- $('sendCode').disabled=true;$('sendCode').textContent='SENDING…';
+  $('sendCode').disabled=true;$('sendCode').textContent='SENDING…';
  try{
-  const options={shouldCreateUser:mode==='signup',emailRedirectTo:window.location.origin+'/account.html'};
-  if(mode==='signup'){options.data={full_name:$('fullName').value.trim(),phone:$('phone').value.trim()};}
+  const options={shouldCreateUser:false,emailRedirectTo:window.location.origin+'/account.html'};
   const {error}=await db.auth.signInWithOtp({email,options});
   if(error)throw error;
   $('emailStep').classList.add('hidden');$('otpStep').classList.remove('hidden');
@@ -114,16 +109,16 @@ async function loadDashboard(){
  if(error)throw error;
  currentProfile=profile;
  $('authLayout').classList.add('hidden');$('dashboard').classList.remove('hidden');
- $('welcomeTitle').textContent='Welcome, '+(profile.full_name||'there');
+ $('welcomeTitle').textContent='Welcome, '+(profile.full_name||'Admin');
  $('accountEmail').textContent=user.email;
- $('ownerArea').classList.toggle('hidden',profile.role==='admin');
- $('adminArea').classList.toggle('hidden',profile.role!=='admin');
- if(profile.role==='admin'){await loadAdminListings();}
- else{
-  $('ownerName').value=profile.full_name||'';
-  $('ownerPhone').value=profile.phone||'';
-  await loadOwnerListings();
+ if(profile.role!=='admin'){
+  await db.auth.signOut();currentUser=null;currentProfile=null;
+  $('dashboard').classList.add('hidden');$('authLayout').classList.remove('hidden');
+  showStatus('authStatus','This is a private JANAB REALTY admin account. Please sign in with the administrator email.',true);return;
  }
+ $('ownerArea').classList.remove('hidden');$('adminArea').classList.remove('hidden');
+ $('ownerName').value=profile.full_name||'';$('ownerPhone').value=profile.phone||'';
+ await Promise.all([loadOwnerListings(),loadAdminListings()]);
 }
 function money(value){return '₹'+Number(value||0).toLocaleString('en-IN');}
 function listingCard(p,admin=false){
@@ -163,12 +158,12 @@ async function updateStatus(id,status,button){
 $('propertyForm').addEventListener('submit',async e=>{
  e.preventDefault();const button=$('submitProperty');button.disabled=true;button.textContent='SUBMITTING…';
  const val=id=>$(id).value.trim();
- const payload={owner_id:currentUser.id,title:val('title'),property_type:val('propertyType'),listing_type:val('listingType'),price:Number(val('price')),locality:val('locality'),bedrooms:val('bedrooms')?Number(val('bedrooms')):null,bathrooms:val('bathrooms')?Number(val('bathrooms')):null,area:val('area')?Number(val('area')):null,description:val('description'),owner_name:val('ownerName'),owner_phone:val('ownerPhone'),owner_whatsapp:val('ownerWhatsapp'),status:'pending'};
- try{const {error}=await db.from('properties').insert(payload);if(error)throw error;$('propertyForm').reset();$('ownerName').value=currentProfile.full_name||'';$('ownerPhone').value=currentProfile.phone||'';showStatus('propertyStatus','Your property has been submitted for review.');await loadOwnerListings();}
+ const payload={owner_id:currentUser.id,title:val('title'),property_type:val('propertyType'),listing_type:val('listingType'),price:Number(val('price')),locality:val('locality'),bedrooms:val('bedrooms')?Number(val('bedrooms')):null,bathrooms:val('bathrooms')?Number(val('bathrooms')):null,area:val('area')?Number(val('area')):null,description:val('description'),owner_name:val('ownerName'),owner_phone:val('ownerPhone'),owner_whatsapp:val('ownerWhatsapp'),status:'approved'};
+ try{const {error}=await db.from('properties').insert(payload);if(error)throw error;$('propertyForm').reset();$('ownerName').value=currentProfile.full_name||'';$('ownerPhone').value=currentProfile.phone||'';showStatus('propertyStatus','Property published successfully on JANAB REALTY.');await loadOwnerListings();}
  catch(err){showStatus('propertyStatus',err.message||'Could not submit property.',true);}
  finally{button.disabled=false;button.textContent='SUBMIT FOR REVIEW';}
 });
-$('logout').addEventListener('click',async()=>{await db.auth.signOut();currentUser=null;currentProfile=null;$('dashboard').classList.add('hidden');$('authLayout').classList.remove('hidden');setMode('login');});
+$('logout').addEventListener('click',async()=>{await db.auth.signOut();currentUser=null;currentProfile=null;$('dashboard').classList.add('hidden');$('authLayout').classList.remove('hidden');setMode();});
 db.auth.onAuthStateChange((_event,session)=>{if(session&&$('dashboard').classList.contains('hidden'))loadDashboard().catch(e=>showStatus('authStatus',e.message,true));});
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session){try{await loadDashboard();}catch(e){showStatus('authStatus',e.message||'Could not load your account.',true);}}})();
 </script>
