@@ -223,6 +223,42 @@ html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behav
   .contact-foot { grid-column:1; }
 }
 
+
+/* Light theme — preserves the JANAB layout and typography */
+html[data-theme="light"] { --sand:#F7F3ED; --mist:#E7E0D7; --acc:#A86D4F; --ink:#2A211B; --dark:#F7F3ED; --lt:#2A211B; --grey:#76695F; }
+html[data-theme="light"], html[data-theme="light"] body { background:#F7F3ED; color:#2A211B; }
+html[data-theme="light"] .nav { background:rgba(247,243,237,.96); color:#2A211B; border-color:rgba(42,33,27,.16); box-shadow:0 8px 28px rgba(42,33,27,.08); }
+html[data-theme="light"] .nav .brand { color:#2A211B; }
+html[data-theme="light"] .nav .q { background:#2A211B; color:#F7F3ED; }
+html[data-theme="light"] .dark { background:#F7F3ED; color:#2A211B; }
+html[data-theme="light"] .eyebrow { color:rgba(42,33,27,.58); }
+html[data-theme="light"] #proof .top p, html[data-theme="light"] #proof .top h2 .dim,
+html[data-theme="light"] #process .intro p, html[data-theme="light"] #process .intro h2 .dim,
+html[data-theme="light"] .stage p, html[data-theme="light"] .stage li,
+html[data-theme="light"] .slide p { color:rgba(42,33,27,.68); }
+html[data-theme="light"] .stats, html[data-theme="light"] .stats > a,
+html[data-theme="light"] #process { border-color:rgba(42,33,27,.16); }
+html[data-theme="light"] .stats span { color:rgba(42,33,27,.55); }
+html[data-theme="light"] .slide hr { border-color:rgba(42,33,27,.2); }
+html[data-theme="light"] .slide .more { border-color:rgba(42,33,27,.4); }
+html[data-theme="light"] .arrow { color:rgba(42,33,27,.7); }
+html[data-theme="light"] .prog { background:rgba(42,33,27,.1); }
+html[data-theme="light"] .contact { background:#EDE5DA; color:#2A211B; }
+html[data-theme="light"] .contact-form label { color:#2A211B; }
+html[data-theme="light"] .contact-form input, html[data-theme="light"] .contact-form select,
+html[data-theme="light"] .contact-form textarea { color:#2A211B; border-color:rgba(42,33,27,.3); }
+html[data-theme="light"] .contact-form input::placeholder, html[data-theme="light"] .contact-form textarea::placeholder { color:rgba(42,33,27,.48); }
+html[data-theme="light"] .contact-form button.btn { background:#2A211B; color:#F7F3ED; border-color:#2A211B; }
+html[data-theme="light"] .contact-form button.btn:hover { background:transparent; color:#2A211B; border-color:#2A211B; }
+html[data-theme="light"] .contact-foot { border-color:rgba(42,33,27,.2); }
+html[data-theme="light"] .social-logos { color:#A86D4F; }
+html[data-theme="light"] .pcard .cap { background:rgba(247,243,237,.9); color:#2A211B; }
+.theme-toggle { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid rgba(242,238,232,.25); background:transparent; color:inherit; border-radius:999px; padding:7px 10px; font:inherit; font-size:11px; white-space:nowrap; transition:background .2s ease,border-color .2s ease; }
+.theme-toggle:hover { background:rgba(192,122,88,.14); border-color:var(--acc); }
+.theme-toggle:focus-visible { outline:2px solid var(--acc); outline-offset:3px; }
+html[data-theme="light"] .theme-toggle { border-color:rgba(42,33,27,.22); }
+@media (max-width:820px) { .nav .theme-toggle { padding:6px 8px; font-size:10px; } }
+
 </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -230,6 +266,7 @@ html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behav
 <nav class="nav">
   <a class="brand" href="#hero">JANAB <span>REALTY</span></a>
   <a class="l" href="#buy">Buy</a><a class="l" href="#sell">Sell</a><a class="l" href="#rent">Rent</a><a class="l" href="#proof">Services</a><a class="l" href="properties.html">Properties</a><a class="l" href="insights.html">Insights</a><a class="l" href="#contact">Get in touch</a>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span aria-hidden="true">☼</span><span id="themeLabel">Light</span></button>
 </nav>
 
 <section id="hero">
@@ -653,6 +690,31 @@ let lenis = null;
 const safe = (f, ...a) => { try { f(...a); } catch (e) { console.warn(e); } };
 function frame(now) { requestAnimationFrame(frame); if (lenis) safe(t => lenis.raf(t), now); safe(heroFrame, now); safe(galleryFrame); safe(processFrame); safe(bandFrame); }
 requestAnimationFrame(frame);
+</script>
+
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const label = document.getElementById('themeLabel');
+  if (!toggle || !label) return;
+  let saved = 'dark';
+  try { saved = localStorage.getItem('janab_theme_v1') || 'dark'; } catch (_) {}
+  const apply = theme => {
+    root.dataset.theme = theme;
+    const light = theme === 'light';
+    label.textContent = light ? 'Dark' : 'Light';
+    toggle.querySelector('[aria-hidden="true"]').textContent = light ? '☾' : '☼';
+    toggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+  };
+  apply(saved === 'light' ? 'light' : 'dark');
+  toggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    apply(next);
+    try { localStorage.setItem('janab_theme_v1', next); } catch (_) {}
+  });
+})();
 </script>
 
 <script src="/cookie-consent.js" defer></script>
