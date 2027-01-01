@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
-<header class="top"><div class="brand">JANAB <span>REALTY</span></div><div class="top-actions"><button id="logoutTop" class="btn secondary hidden" type="button">SIGN OUT ↗</button><a href="index.html">← Back to website</a></div></header>
+<header class="top"><div class="brand">JANAB <span>REALTY</span></div><div class="top-actions"><button id="logoutTop" class="btn secondary" type="button">SIGN OUT ↗</button><a href="index.html">← Back to website</a></div></header>
 <main>
 <section class="intro"><div class="eyebrow">JANAB REALTY · PRIVATE ADMIN PORTAL</div><h1>Manage your property portfolio.</h1><p>Sign in to add properties, manage listings and respond to client enquiries.</p></section>
 <section id="authLayout" class="layout">
@@ -164,8 +164,8 @@ $('propertyForm').addEventListener('submit',async e=>{
  catch(err){showStatus('propertyStatus',err.message||'Could not submit property.',true);}
  finally{button.disabled=false;button.textContent='PUBLISH PROPERTY';}
 });
-async function signOutAccount(){const {error}=await db.auth.signOut();if(error){showStatus('authStatus',error.message,true);return;}currentUser=null;currentProfile=null;$('logoutTop').classList.add('hidden');$('dashboard').classList.add('hidden');$('authLayout').classList.remove('hidden');setMode();}\n $('logout').addEventListener('click',signOutAccount);$('logoutTop').addEventListener('click',signOutAccount);
-db.auth.onAuthStateChange((_event,session)=>{if(session){$('logoutTop').classList.remove('hidden');if($('dashboard').classList.contains('hidden'))loadDashboard().catch(e=>showStatus('authStatus',e.message,true));}else{$('logoutTop').classList.add('hidden');}});
+async function signOutAccount(){const {error}=await db.auth.signOut();if(error){showStatus('authStatus',error.message,true);return;}currentUser=null;currentProfile=null;$('dashboard').classList.add('hidden');$('authLayout').classList.remove('hidden');setMode();}\n $('logout').addEventListener('click',signOutAccount);$('logoutTop').addEventListener('click',signOutAccount);
+db.auth.onAuthStateChange((_event,session)=>{if(session){$('logoutTop').classList.remove('hidden');if($('dashboard').classList.contains('hidden'))loadDashboard().catch(e=>showStatus('authStatus',e.message,true));}else{}});
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session){$('logoutTop').classList.remove('hidden');try{await loadDashboard();}catch(e){showStatus('authStatus',e.message||'Could not load your account.',true);}}})();
 </script>
 
