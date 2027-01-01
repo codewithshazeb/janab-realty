@@ -650,22 +650,27 @@ $('.arrow.prev').onclick = () => goSlide(-1); $('.arrow.next').onclick = () => g
 
 // ---------- process ----------
 const STAGES = [
-  { n: '01', label: 'Step / Discover', h: 'Tell us what<br>you are looking for.', p: 'Share your preferred location, budget and property requirements so we can understand what matters most to you.', li: ['Your requirements', 'Preferred location', 'Budget & timeline'], cell: [0, 0], cap: 'JANAB REALTY<br>Understand your needs' },
-  { n: '02', label: 'Step / Shortlist', h: 'Explore the right<br>property options.', p: 'Review suitable property options and discuss the details before deciding which ones you would like to explore.', li: ['Property shortlist', 'Key details', 'Your questions'], cell: [1, 0], cap: 'JANAB REALTY<br>Explore your options' },
-  { n: '03', label: 'Step / Visit', h: 'See it. Check it.<br>Make your choice.', p: 'Arrange a property visit, understand the details and take the time you need to make an informed decision.', li: ['Arrange a viewing', 'Discuss the details', 'Compare options'], cell: [0, 1], cap: 'JANAB REALTY<br>Property viewing' },
-  { n: '04', label: 'Step / Move', h: 'Take the next<br>step with clarity.', p: 'When you are ready, we help coordinate the next steps and keep communication clear throughout your property journey.', li: ['Next-step guidance', 'Clear communication', 'Move forward'], cell: [1, 1], cap: 'JANAB REALTY<br>Your next chapter' },
+  { n: '01', label: 'Step / Discover', h: 'Tell us what<br>you are looking for.', p: 'Share your preferred location, budget and property requirements so we can understand what matters most to you.', li: ['Your requirements', 'Preferred location', 'Budget & timeline'], image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=90', cap: 'JANAB REALTY<br>Understand your needs' },
+  { n: '02', label: 'Step / Shortlist', h: 'Explore the right<br>property options.', p: 'Review suitable property options and discuss the details before deciding which ones you would like to explore.', li: ['Property shortlist', 'Key details', 'Your questions'], image: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2000&q=90', cap: 'JANAB REALTY<br>Explore your options' },
+  { n: '03', label: 'Step / Visit', h: 'See it. Check it.<br>Make your choice.', p: 'Arrange a property visit, understand the details and take the time you need to make an informed decision.', li: ['Arrange a viewing', 'Discuss the details', 'Compare options'], image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2000&q=90', cap: 'JANAB REALTY<br>Property viewing' },
+  { n: '04', label: 'Step / Move', h: 'Take the next<br>step with clarity.', p: 'When you are ready, we help coordinate the next steps and keep communication clear throughout your property journey.', li: ['Next-step guidance', 'Clear communication', 'Move forward'], image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=2000&q=90', cap: 'JANAB REALTY<br>Your next chapter' },
 ];
 const stagesEl = $('#stages'), pcard = $('#pcard'), pcap = $('#pcap');
 STAGES.forEach(s => { const d = document.createElement('div'); d.className = 'stage';
   d.innerHTML = `<div class="badge rv"><b>${s.n}</b><span class="eyebrow">${s.label}</span></div><h3 class="rv">${s.h.split('<br>').map(l => `<span class="ln"><span>${l}</span></span>`).join('')}</h3><p class="fadeup">${s.p}</p><ul class="fadeup">${s.li.map(x => `<li>${x}</li>`).join('')}</ul>`;
   stagesEl.appendChild(d); });
 $$('.stage .rv, .stage .fadeup').forEach(e => io.observe(e));
-const base = document.createElement('div'); base.className = 'lay'; pcard.insertBefore(base, pcap); sheetBg(base, IMG.process, 0, 0);
+const setProcessImage = (el, url) => {
+  el.style.backgroundImage = `linear-gradient(rgba(20,18,16,.08),rgba(20,18,16,.08)), url("${url}")`;
+  el.style.backgroundSize = 'cover';
+  el.style.backgroundPosition = 'center';
+};
+const base = document.createElement('div'); base.className = 'lay'; pcard.insertBefore(base, pcap); setProcessImage(base, STAGES[0].image);
 let stageOn = 0;
 function setStage(k) {
   if (k === stageOn) return; stageOn = k;
   const lay = document.createElement('div'); lay.className = 'lay wipe'; pcard.insertBefore(lay, pcap);
-  sheetBg(lay, IMG.process, STAGES[k].cell[0], STAGES[k].cell[1]);
+  setProcessImage(lay, STAGES[k].image);
   pcap.innerHTML = STAGES[k].cap;
   requestAnimationFrame(() => requestAnimationFrame(() => lay.classList.add('go')));
   setTimeout(() => { $$('#pcard .lay').slice(0, -1).forEach(o => { o.remove(); }); }, 420);
