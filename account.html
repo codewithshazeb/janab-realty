@@ -164,7 +164,8 @@ $('propertyForm').addEventListener('submit',async e=>{
  catch(err){showStatus('propertyStatus',err.message||'Could not submit property.',true);}
  finally{button.disabled=false;button.textContent='PUBLISH PROPERTY';}
 });
-async function signOutAccount(){const {error}=await db.auth.signOut();if(error){showStatus('authStatus',error.message,true);return;}currentUser=null;currentProfile=null;$('dashboard').classList.add('hidden');$('authLayout').classList.remove('hidden');setMode();}\n $('logout').addEventListener('click',signOutAccount);$('logoutTop').addEventListener('click',signOutAccount);
+async function signOutAccount(){const {error}=await db.auth.signOut();if(error){showStatus('authStatus',error.message,true);return;}currentUser=null;currentProfile=null;$('dashboard').classList.add('hidden');$('authLayout').classList.remove('hidden');setMode();}
+ $('logout').addEventListener('click',signOutAccount);$('logoutTop').addEventListener('click',signOutAccount);
 db.auth.onAuthStateChange((_event,session)=>{if(session){$('logoutTop').classList.remove('hidden');if($('dashboard').classList.contains('hidden'))loadDashboard().catch(e=>showStatus('authStatus',e.message,true));}else{}});
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session){$('logoutTop').classList.remove('hidden');try{await loadDashboard();}catch(e){showStatus('authStatus',e.message||'Could not load your account.',true);}}})();
 </script>
