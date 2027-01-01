@@ -303,6 +303,22 @@ html[data-theme="light"] .theme-toggle { border-color:rgba(42,33,27,.22); }
   }
 }
 
+
+/* Force readable white labels whenever the mobile hamburger menu is open */
+@media (max-width:760px) {
+  .nav.menu-open .nav-links,
+  .nav.menu-open .nav-links a,
+  .nav.menu-open .nav-links button,
+  .nav.menu-open .nav-links span,
+  .nav.menu-open .nav-links .theme-toggle,
+  .nav.menu-open .nav-links * {
+    color:#FFFFFF !important;
+  }
+  .nav.menu-open .nav-links a.q {
+    color:#FFFFFF !important;
+  }
+}
+
 </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
