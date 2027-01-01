@@ -583,17 +583,21 @@ $$('#proof .fadeup, #process .intro .fadeup, #band .fadeup').forEach((e, i) => {
 
 // ---------- gallery ----------
 const PROJECTS = [
-  { name: 'Residential<br>Homes', value: 'Buy a home', text: 'Explore residential properties in Lucknow and find a home that fits your needs, location and budget.', cell: [0, 0] },
-  { name: 'Plots &<br>Land', value: 'Buy land', text: 'Looking for a plot or land? Share your preferred area and requirements with JANAB REALTY.', cell: [1, 0] },
-  { name: 'Commercial<br>Spaces', value: 'Buy or lease', text: 'Explore commercial property opportunities for your business, office or investment requirements.', cell: [0, 1] },
-  { name: 'Rental<br>Properties', value: 'Find a rental', text: 'Find rental options in Lucknow with support through your property search and enquiry.', cell: [1, 1] },
+  { name: 'Residential<br>Homes', value: 'Buy a home', text: 'Explore residential properties in Lucknow and find a home that fits your needs, location and budget.', image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=90' },
+  { name: 'Plots &<br>Land', value: 'Buy land', text: 'Looking for a plot or land? Share your preferred area and requirements with JANAB REALTY.', image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90' },
+  { name: 'Commercial<br>Spaces', value: 'Buy or lease', text: 'Explore commercial property opportunities for your business, office or investment requirements.', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=90' },
+  { name: 'Rental<br>Properties', value: 'Find a rental', text: 'Find rental options in Lucknow with support through your property search and enquiry.', image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=90' },
 ];
 const fmt = v => String(v);
 const track = $('#track');
 PROJECTS.forEach((p, i) => {
   const s = document.createElement('div'); s.className = 'slide';
   s.innerHTML = `<div class="txt"><div class="eyebrow">Project 0${i + 1} / 0${PROJECTS.length}</div><h3 data-name="${p.name}">${p.name}</h3><hr><div class="eyebrow">Explore properties</div><div class="val">${fmt(p.value)}</div><p>${p.text}</p><a class="more eyebrow" href="#band">View project →</a></div><div class="card"></div>`;
-  track.appendChild(s); sheetBg(s.querySelector('.card'), IMG.gallery, p.cell[0], p.cell[1]);
+  track.appendChild(s);
+  const card = s.querySelector('.card');
+  card.style.backgroundImage = `url("${p.image}")`;
+  card.style.backgroundSize = 'cover';
+  card.style.backgroundPosition = 'center';
 });
 const slides = $$('.slide');
 const GL = '!<>-_\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ';
