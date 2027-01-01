@@ -28,6 +28,27 @@ label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;c
 .range-line{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}
 .note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:18px}
 @media(max-width:760px){.calculator{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.result{min-height:300px}}
+
+/* Mobile usability refinements */
+@media(max-width:760px) {
+  html,body { max-width:100%; overflow-x:hidden; }
+  header { min-height:64px; height:auto; gap:12px; padding:14px 18px; }
+  header .back { font-size:11px; text-align:right; }
+  main { width:100%; padding-left:18px; padding-right:18px; }
+  .panel, .result { min-width:0; padding:22px; }
+  input, select { min-height:46px; font-size:16px; }
+  .result { gap:26px; }
+  .metrics { gap:16px 12px; }
+  .metric strong { font-size:17px; overflow-wrap:anywhere; }
+}
+@media(max-width:380px) {
+  header { padding-left:14px; padding-right:14px; }
+  main { padding-left:14px; padding-right:14px; }
+  .panel, .result { padding:18px; }
+  .metrics { grid-template-columns:1fr 1fr; }
+  .metric strong { font-size:15px; }
+}
+
 </style>  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head><body>
 <header><a class="brand" href="index.html">JANAB <span>REALTY</span></a><a class="back" href="index.html">← Back to website</a></header>
