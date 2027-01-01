@@ -16,6 +16,26 @@ main{max-width:1160px;margin:55px auto;padding:0 24px}.eyebrow{font-size:10px;le
 .enquire{display:inline-block;margin-top:17px;padding:12px 17px;background:var(--green);color:white;text-decoration:none;font-size:11px;letter-spacing:1px}
 .empty{padding:40px;background:var(--white);border:1px solid var(--line);color:var(--muted);line-height:1.7}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){header{padding:0 20px}.grid{grid-template-columns:1fr}main{margin:36px auto}}
+
+/* Mobile usability refinements */
+@media(max-width:800px) {
+  html,body { max-width:100%; overflow-x:hidden; }
+  header { min-height:64px; height:auto; gap:12px; padding:14px 18px; }
+  header a:last-child { font-size:11px; text-align:right; }
+  main { width:100%; padding-left:18px; padding-right:18px; }
+  .filters { gap:8px; }
+  .filters button { min-height:42px; padding:10px 14px; touch-action:manipulation; }
+  .card { min-width:0; }
+  .card-body { padding:17px; }
+  .enquire { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+}
+@media(max-width:380px) {
+  header { padding-left:14px; padding-right:14px; }
+  main { padding-left:14px; padding-right:14px; }
+  .card-body { padding:14px; }
+  .filters button { padding:9px 11px; font-size:11px; }
+}
+
 </style>  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head><body>
 <header><a class="brand" href="index.html">JANAB <span>REALTY</span></a><a href="index.html">← Back to website</a></header>
