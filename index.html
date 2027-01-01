@@ -320,32 +320,6 @@ html[data-theme="light"] .theme-toggle { border-color:rgba(42,33,27,.22); }
 }
 
 
-/* Mobile experience refinement — preserve the existing JANAB visual system */
-@media (max-width:760px) {
-  html, body { max-width:100%; overflow-x:hidden; }
-  .nav { z-index:1000; }
-  .nav-links { z-index:1001; max-height:min(76vh,560px); overflow-y:auto; overscroll-behavior:contain; }
-  .nav-menu-toggle { min-width:44px; min-height:44px; cursor:pointer; touch-action:manipulation; }
-  .nav-links a.l, .nav-links a.q, .nav-links .theme-toggle { min-height:44px; display:flex; align-items:center; }
-  .nav.menu-open .nav-links,
-  .nav.menu-open .nav-links * { color:#fff !important; }
-  .nav.menu-open .nav-links a.q { color:#fff !important; }
-  .nav-links a, .nav-links button, .theme-toggle { -webkit-tap-highlight-color:transparent; }
-  #hero .cta .btn { min-height:44px; }
-  .contact { padding-left:6vw; padding-right:6vw; }
-  .contact-form input, .contact-form select, .contact-form textarea { min-height:46px; font-size:16px; }
-  .contact-form textarea { min-height:120px; }
-  .contact-form button.btn { width:100%; min-height:50px; justify-self:stretch; }
-  .social-logos { flex-wrap:wrap; gap:18px; }
-  .social-logos a { min-width:28px; min-height:32px; display:inline-flex; align-items:center; justify-content:center; }
-}
-@media (max-width:380px) {
-  .nav { width:calc(100% - 20px); }
-  .nav .brand { font-size:11px; letter-spacing:.1em; }
-  .copy .cta { gap:8px; flex-wrap:wrap; }
-  .copy .cta .btn { padding:10px 12px; font-size:10px; }
-  .contact-head h2 { font-size:38px; }
-}
 
 </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
